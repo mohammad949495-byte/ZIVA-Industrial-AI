@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIVA: Zapdos Industrial Vision Agent</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="dashboard-wrapper">
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div class="logo-text">
+                    <h1>ZIVA</h1>
+                    <span>Zapdos Industrial Vision Agent</span>
+                </div>
+            </div>
+            <div class="status-ribbon">
+                <div class="status-item">
+                    <span class="dot live"></span>
+                    <span class="label">AGENT STATUS: ACTIVE</span>
+                </div>
+                <div class="status-item">
+                    <span class="value" id="system-efficiency">99.4%</span>
+                    <span class="label">DETECTION ACCURACY</span>
+                </div>
+                <div class="status-item">
+                    <span class="value" id="active-alerts-count">0</span>
+                    <span class="label">ACTIVE HAZARDS</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD GRID -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT PANEL: SIMULATION & ALERTS -->
+            <section class="left-panel">
+                <!-- VIRTUAL CCTV CAPTURE -->
+                <div class="card video-card">
+                    <div class="card-header">
+                        <div class="title-with-icon">
+                            <i class="fa-solid fa-video text-primary"></i>
+                            <h3>Live Feed: Assembly Zone B</h3>
+                        </div>
+                        <div class="feed-controls">
+                            <span class="badge badge-danger" id="danger-status">SECURE</span>
+                            <span class="badge badge-secondary">CCTV_042_HYD</span>
+                        </div>
+                    </div>
+                    <div class="video-container">
+                        <canvas id="cctv-canvas" width="800" height="450"></canvas>
+                        <div class="scanner-line"></div>
+                        <div class="alert-overlay" id="alert-flash">
+                            <div class="alert-content">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>COLLISION RISK DETECTED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK METRICS -->
+                <div class="metrics-row">
+                    <div class="metric-card card glow-amber">
+                        <div class="icon-wrap"><i class="fa-solid fa-helmet-safety"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="ppe-compliance">100%</span>
+                            <span class="metric-label">PPE Compliance</span>
+                        </div>
+                    </div>
+                    <div class="metric-card card glow-red">
+                        <div class="icon-wrap"><i class="fa-solid fa-person-falling"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="proximity-index">0</span>
+                            <span class="metric-label">Proximity Breaches</span>
+                        </div>
+                    </div>
+                    <div class="metric-card card glow-blue">
+                        <div class="icon-wrap"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="forklift-speed">4.2 mph</span>
+                            <span class="metric-label">Forklift Speed Avg</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: RULES & AUTONOMOUS AGENT CONSOLE -->
+            <section class="right-panel">
+                <!-- AGENT DECISION CONSOLE -->
+                <div class="card console-card">
+                    <div class="card-header">
+                        <div class="title-with-icon">
+                            <i class="fa-solid fa-terminal text-success"></i>
+                            <h3>Agent Decision Engine</h3>
+                        </div>
+                        <span class="badge badge-success">S/4HANA Linked</span>
+                    </div>
+                    <div class="console-body">
+                        <div class="agent-actions">
+                            <h4>Active Guardrails & Actions</h4>
+                            <div class="action-item" id="act-siren">
+                                <div class="action-info">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                    <div>
+                                        <h5>Audio Broadcast System</h5>
+                                        <p>Trigger local siren & broadcast warning</p>
+                                    </div>
+                                </div>
+                                <div class="action-state"><span class="badge badge-outline">IDLE</span></div>
+                            </div>
+                            <div class="action-item" id="act-slack">
+                                <div class="action-info">
+                                    <i class="fa-brands fa-slack"></i>
+                                    <div>
+                                        <h5>Slack Hazard Dispatch</h5>
+                                        <p>Send snapshot & details to Safety channel</p>
+                                    </div>
+                                </div>
+                                <div class="action-state"><span class="badge badge-outline">IDLE</span></div>
+                            </div>
+                            <div class="action-item" id="act-sap">
+                                <div class="action-info">
+                                    <i class="fa-solid fa-database"></i>
+                                    <div>
+                                        <h5>SAP Log & Maintenance</h5>
+                                        <p>File incident report in SAP EH&S Module</p>
+                                    </div>
+                                </div>
+                                <div class="action-state"><span class="badge badge-outline">IDLE</span></div>
+                            </div>
+                        </div>
+
+                        <!-- RULE CONFIGURATION -->
+                        <div class="rules-config">
+                            <h4>Configurable Rules</h4>
+                            <div class="config-grid">
+                                <div class="form-group">
+                                    <label for="proximity-thresh">Safety Proximity (Feet)</label>
+                                    <input type="number" id="proximity-thresh" value="8" min="3" max="25">
+                                </div>
+                                <div class="form-group">
+                                    <label for="speed-limit">Forklift Speed Limit (mph)</label>
+                                    <input type="number" id="speed-limit" value="5" min="1" max="15">
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-group">
+                                <label class="switch-container">
+                                    <input type="checkbox" id="check-ppe" checked>
+                                    <span class="slider"></span>
+                                    <span class="toggle-label">Enforce Helmet & Vest Compliance</span>
+                                </label>
+                                <label class="switch-container">
+                                    <input type="checkbox" id="check-hazard-zone" checked>
+                                    <span class="slider"></span>
+                                    <span class="toggle-label">Enforce Danger Zones Restrictions</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- SIMULATION SETTINGS -->
+                        <div class="simulation-controls">
+                            <h4>Simulation Controller</h4>
+                            <div class="sim-buttons">
+                                <button class="btn btn-primary" id="btn-normal-mode">Normal Ops</button>
+                                <button class="btn btn-danger" id="btn-trigger-ppe">Simulate PPE Violation</button>
+                                <button class="btn btn-warning" id="btn-trigger-collision">Simulate Collision Risk</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER / LOGS -->
+        <footer class="dashboard-footer">
+            <div class="card log-card">
+                <div class="card-header">
+                    <div class="title-with-icon">
+                        <i class="fa-solid fa-list-check text-primary"></i>
+                        <h3>Autonomous Incident Log</h3>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="btn-clear-logs">Clear Logs</button>
+                </div>
+                <div class="table-container">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Incident Category</th>
+                                <th>Priority</th>
+                                <th>Description</th>
+                                <th>Agent Autonomous Action</th>
+                                <th>SAP Sync</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body">
+                            <!-- Dynamic logs go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
